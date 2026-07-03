@@ -33,7 +33,6 @@ const UpdateAssignment = () => {
         description: form.description.value,
     }
 
-    console.log(updatedAssignment);
 
     axios.put(`http://localhost:3000/assignment/${_id}`, updatedAssignment)
     .then(res =>{
@@ -48,9 +47,9 @@ const UpdateAssignment = () => {
           navigate("/assignments");
         }
     })
-    .catch(error => console.log(error))
+    .catch(error)
   }
-console.log(title);
+
     return (
         <div className="max-w-4xl mx-auto my-10">
       <h2 className="text-3xl font-bold text-center mb-8">

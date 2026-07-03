@@ -16,7 +16,7 @@ const Register = () => {
     const handleGoogleSignIn = () =>{
         signInWithGoogle()
         .then(res =>{
-            console.log('user signed in');
+          
 
             navigate(`${location.state ? location.state : '/'}`)
 
@@ -29,11 +29,11 @@ const Register = () => {
             }
 
             axios.post('http://localhost:3000/users', userInfo)
-            .then(res => console.log(res.data))
-            .catch(error => console.log(error))
+            .then(res => res.data)
+            .catch(error)
         })
         .catch(error =>{
-            console.log(error);
+           
         })
     }
 
@@ -45,7 +45,6 @@ const Register = () => {
         const email = form.email.value;
         const photo = form.photo.value;
         const password = form.password.value;
-        console.log(name, email, photo, password);
 
         // Clear previous error
         setError("");
@@ -84,17 +83,17 @@ const Register = () => {
 
         createUser(email, password)
             .then(result => {
-                console.log(result);
+            
                 navigate(`${location.state ? location.state : '/'}`)
 
                 //send data to database
                 axios.post('http://localhost:3000/users', userInfo )
-                .then(res => console.log(res.data))
-                .catch(error => console.log(error))
+                .then(res => res.data)
+                .catch(error)
 
             })
             .catch(error => {
-                console.log(error);
+               
             })
     }
     return (

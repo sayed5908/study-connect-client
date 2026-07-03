@@ -34,12 +34,12 @@ const Login = () => {
         //send to db
 
         await axios.post('http://localhost:3000/users', userInfo)
-          .then(res => console.log(res.data))
-          .catch(error => console.log(error))
+          .then(res => res.data)
+          .catch(error)
         navigate(`${location.state ? location.state : '/'}`);
       })
       .catch(error => {
-        console.log(error);
+       
       })
   }
 

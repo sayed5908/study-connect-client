@@ -38,7 +38,7 @@ const AssignmentCard = ({ assignment }) => {
             });
         }
       })
-      .catch(error => console.log(error));
+      .catch(error);
     }
   })
   }
@@ -57,7 +57,7 @@ const AssignmentCard = ({ assignment }) => {
   } = assignment;
 
   const isOwner = creatorEmail == user?.email;
-  // console.log(assignment);
+
 
   const badgeColor = {
     Easy: "badge-success",

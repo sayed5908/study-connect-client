@@ -28,8 +28,6 @@ const CreateAssignment = () => {
       creatorName: user?.displayName,
     };
 
-    // console.log(assignment);
-
     // Send to Database
     axios.post("http://localhost:3000/assignment", assignment)
     .then(result => {
@@ -43,7 +41,7 @@ const CreateAssignment = () => {
 });
       }
     })
-    .catch(error => console.log(error))
+    .catch(error)
 
     form.reset();
     setDueDate(new Date());

@@ -9,6 +9,8 @@ const Navbar = () => {
 
   const {user, signOutUser} = use(AuthContext);
   const [dbUser, setDbUser] = useState(null);
+  
+  const [error, setError] = useState("");
 
   useEffect(() => {
   if (!user?.email) return;
@@ -18,7 +20,9 @@ const Navbar = () => {
     .then((res) => {
       setDbUser(res.data);
     })
-    .catch((error) => console.log(error));
+    .catch(error =>{
+      setError(error);
+    });
 
 }, [user]);
 
@@ -35,10 +39,10 @@ const Navbar = () => {
 
     signOutUser()
     .then(() =>{
-      console.log('signed out user');
+     
     })
     .catch(error =>{
-      console.log(error);
+      
     })
   }
 
@@ -104,11 +108,6 @@ const Navbar = () => {
 
           {/* Create Assignment */}
           
-
-          {/* Theme Toggle */}
-          <button className="btn btn-circle btn-ghost">
-            🌙
-          </button>
 
           {/* User */}
 

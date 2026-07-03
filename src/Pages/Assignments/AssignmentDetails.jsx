@@ -81,7 +81,7 @@ axios.post("http://localhost:3000/submittedAssignments",submission)
         form.reset();
     }
 })
-.catch(error => console.log(error));
+.catch(error);
 
  }
 

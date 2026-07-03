@@ -25,7 +25,7 @@ const PendingRow = ({ submission, index }) => {
     const givenMarks = form.marks.value;
     const givenFeedback = form.feedback.value;
 
-    // console.log(givenMarks, givenFeedback);
+   
 
     const updatedData =
     {
@@ -37,7 +37,7 @@ const PendingRow = ({ submission, index }) => {
       note: note,
     };
 
-    // console.log(submittedDocument);
+  
 
     //save it to db
     axios.patch(
@@ -60,7 +60,7 @@ const PendingRow = ({ submission, index }) => {
         
       })
       .catch(error => {
-        console.log(error);
+
       })
 
     }

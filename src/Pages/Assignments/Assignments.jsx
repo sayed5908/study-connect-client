@@ -1,10 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLoaderData } from "react-router";
 import AssignmentCard from "./AssignmentCard";
-import Latest from "./Latest";
 
 const Assignments = () => {
   const assignments = useLoaderData();
+
+  const [search, setSearch] = useState("");
+
+  const filteredAssignments = assignments.filter((assignment) =>
+    assignment.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="bg-slate-50 min-h-screen">
@@ -28,28 +33,21 @@ const Assignments = () => {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-12">
 
-        {/* Search & Filter */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-5 mb-10">
-
+        {/* Search */}
+        <div className="mb-10">
           <input
             type="text"
             placeholder="Search assignments..."
             className="input input-bordered w-full md:w-96"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-
-          <select className="select select-bordered w-full md:w-52">
-            <option>All Difficulty</option>
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option>
-          </select>
-
         </div>
 
         {/* Assignment Count */}
         <div className="mb-8">
           <h2 className="text-2xl font-semibold">
-            {assignments.length} Assignments Available
+            {filteredAssignments.length} Assignments Available
           </h2>
 
           <p className="text-gray-500 mt-1">
@@ -59,13 +57,14 @@ const Assignments = () => {
 
         {/* Assignment Cards */}
         <div className="grid sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-          {assignments.map((assignment) => (
+          {filteredAssignments.map((assignment) => (
             <AssignmentCard
               key={assignment._id}
               assignment={assignment}
             />
           ))}
         </div>
+
       </div>
 
     </div>

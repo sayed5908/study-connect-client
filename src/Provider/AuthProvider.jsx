@@ -38,7 +38,6 @@ const AuthProvider = ({children}) => {
   const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
 
     setUser(currentUser);
-    console.log(currentUser);
 
     if (currentUser) {
       await axiosSecure.post("/jwt", {
