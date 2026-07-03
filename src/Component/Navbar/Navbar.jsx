@@ -1,12 +1,26 @@
-import React, { use } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import logo from '../../assets/logo.png'
 import { AuthContext } from "../../Provider/AuthContext";
 import axios from "axios";
+import axiosSecure from "../../Api/axiosSecure";
 
 const Navbar = () => {
 
   const {user, signOutUser} = use(AuthContext);
+  const [dbUser, setDbUser] = useState(null);
+
+  useEffect(() => {
+  if (!user?.email) return;
+
+  axiosSecure
+    .get(`/users/${user.email}`)
+    .then((res) => {
+      setDbUser(res.data);
+    })
+    .catch((error) => console.log(error));
+
+}, [user]);
 
   const handleLogOut = () => {
 
@@ -109,12 +123,12 @@ const Navbar = () => {
             >
               <div className="avatar">
                 <div className="w-10 rounded-full">
-                 <img src= {user.photoURL} alt="" />
+                 <img src= {dbUser?.photo} alt="" />
                 </div>
               </div>
 
               <span className="hidden md:block">
-               {user.displayName}
+               {dbUser?.name}
               </span>
             </div>
 

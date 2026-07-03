@@ -21,7 +21,7 @@ const Login = () => {
     signInWithGoogle()
       .then(async res => {
         const user = res.user;
-        
+
         const userInfo = {
           name: user.displayName,
           email: user.email,
@@ -36,11 +36,7 @@ const Login = () => {
         await axios.post('http://localhost:3000/users', userInfo)
           .then(res => console.log(res.data))
           .catch(error => console.log(error))
-
-          await axiosSecure.post("/jwt", {
-        email: user.email,
-      });
-      navigate(`${location.state ? location.state : '/'}`);
+        navigate(`${location.state ? location.state : '/'}`);
       })
       .catch(error => {
         console.log(error);
@@ -59,11 +55,8 @@ const Login = () => {
       .then(async result => {
 
         const userInfo = {
-  email: result.user.email,
-};
-
-  await axiosSecure.post('/jwt', userInfo,
-  )
+          email: result.user.email,
+        };
 
         navigate(`${location.state ? location.state : '/'}`)
       })

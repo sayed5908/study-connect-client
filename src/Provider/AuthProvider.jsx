@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
 import { auth } from '../firebase/firebase.init';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import axiosSecure from '../Api/axiosSecure';
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({children}) => {
@@ -33,18 +34,25 @@ const AuthProvider = ({children}) => {
         return sendPasswordResetEmail(auth, email);
     }
 
-    useEffect( () =>{
-        const unSubscribe = onAuthStateChanged(auth, currentUser =>{
-            setUser(currentUser);
-            setLoading(false);
+    useEffect(() => {
+  const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
 
-            console.log('user in auth state change', currentUser);
-        })
+    setUser(currentUser);
+    console.log(currentUser);
 
-        return () =>{
-            unSubscribe();
-        }
-    }, [])
+    if (currentUser) {
+      await axiosSecure.post("/jwt", {
+        email: currentUser.email,
+      });
+    } else {
+      await axiosSecure.post("/logout");
+    }
+
+    setLoading(false);
+  });
+
+  return () => unSubscribe();
+}, []);
 
 
     const authData = {
