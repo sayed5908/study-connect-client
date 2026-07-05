@@ -7,9 +7,7 @@ const Assignments = () => {
 
   const [search, setSearch] = useState("");
 
-  const filteredAssignments = assignments.filter((assignment) =>
-    assignment.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredAssignments = assignments.filter((assignment) => assignment.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="bg-slate-50 min-h-screen">

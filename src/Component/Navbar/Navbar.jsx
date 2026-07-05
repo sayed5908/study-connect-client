@@ -7,202 +7,195 @@ import axiosSecure from "../../Api/axiosSecure";
 
 const Navbar = () => {
 
-  const {user, signOutUser} = use(AuthContext);
+  const { user, signOutUser } = use(AuthContext);
   const [dbUser, setDbUser] = useState(null);
-  
-  const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
+
+ 
 
   useEffect(() => {
-  if (!user?.email) return;
+    if (!user?.email) return;
 
-  axiosSecure
-    .get(`/users/${user.email}`)
-    .then((res) => {
-      setDbUser(res.data);
-    })
-    .catch(error =>{
-      setError(error);
-    });
+    axiosSecure
+      .get(`/users/${user.email}`)
+      .then((res) => {
+        setDbUser(res.data);
+      })
+      .catch(console.error);
 
-}, [user]);
+  }, [user]);
 
   const handleLogOut = () => {
 
     axios.post(
-    "http://localhost:3000/logout",
-    {},
-    {
-      withCredentials: true,
-    }
-  );
+      "https://api-study-connect.onrender.com/logout",
+      {},
+      {
+        withCredentials: true,
+      }
+    );
 
 
     signOutUser()
-    .then(() =>{
-     
-    })
-    .catch(error =>{
-      
-    })
+      .then(() => {
+
+      })
+      .catch(error => {
+
+      })
   }
 
   const links = (
     <>
       <li>
-        <NavLink to="/">Home</NavLink>
+        <NavLink to="/" onClick={() => setOpen(false)}>
+          Home
+        </NavLink>
       </li>
 
       <li>
-        <NavLink to="/assignments">Assignments</NavLink>
+        <NavLink to="/assignments" onClick={() => setOpen(false)}>
+          Assignments
+        </NavLink>
       </li>
 
       <li>
-        <NavLink to="/pendingAssignment">Pending</NavLink>
+        <NavLink to="/pendingAssignment" onClick={() => setOpen(false)}>
+          Pending
+        </NavLink>
       </li>
 
       <li>
-        <NavLink to={`/myAttempts/${user?.email}`}>My Attempts</NavLink>
+        <NavLink
+          to={`/myAttempts/${user?.email}`}
+          onClick={() => setOpen(false)}
+        >
+          My Attempts
+        </NavLink>
       </li>
 
-      <li className="lg:ml-10 md:ml-10">
-        <Link
-            to="/createAssignment"
-            className="btn bg-blue-600 hover:bg-blue-700 text-white border-none"
-          >
-            + Create Assignment
-          </Link>
+      <li className="btn btn-primary">
+        <NavLink
+          to="/createAssignment"
+          onClick={() => setOpen(false)}
+        >
+          Create Assignment
+        </NavLink>
       </li>
     </>
   );
 
   return (
-    <div className="sticky top-0 z-50 bg-white shadow-sm">
+    <div className="sticky top-0 z-50 bg-white shadow">
       <div className="navbar max-w-7xl mx-auto px-4">
 
-        {/* Logo */}
+        {/* Left */}
         <div className="navbar-start">
-          <Link
-            to="/"
-            className="flex items-center gap-2 text-2xl font-bold"
-          >
+
+          {/* Mobile Menu */}
+          <div className="dropdown lg:hidden">
+            <button
+              className="btn btn-ghost"
+              onClick={() => setOpen(!open)}
+            >
+              ☰
+            </button>
+
+            {open && (
+              <ul className="menu menu-sm absolute mt-3 z-50 p-2 shadow bg-base-100 rounded-box w-60">
+                {links}
+              </ul>
+            )}
+          </div>
+
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
-              alt=""
               className="w-10 h-10"
+              alt=""
             />
-            <span>
-              Study<span className="text-teal-500">Connect</span>
+
+            <span className="hidden lg:block text-2xl font-bold">
+              Study
+              <span className="text-teal-500">
+                Connect
+              </span>
             </span>
           </Link>
+
         </div>
 
-        {/* Center Menu */}
+        {/* Desktop Menu */}
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal gap-2 px-1">
+          <ul className="menu menu-horizontal gap-2">
             {links}
           </ul>
         </div>
 
-        {/* Right Side */}
-        <div className="navbar-end gap-3">
+        <div className="hidden lg:block ml-4">
+  
+</div>
 
-          {/* Create Assignment */}
-          
+        {/* Right */}
+        <div className="navbar-end">
 
-          {/* User */}
+          {user ? (
+            <div className="dropdown dropdown-end">
 
-          {
-            user ? (
-              <>
-              <div className="dropdown dropdown-end">
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost"
-            >
-              <div className="avatar">
-                <div className="w-10 rounded-full">
-                 <img src= {dbUser?.photo} alt="" />
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost gap-2"
+              >
+                <div className="avatar">
+                  <div className="w-10 rounded-full">
+                    <img
+                      src={dbUser?.photo}
+                      alt=""
+                    />
+                  </div>
                 </div>
+
+                <span className="hidden md:block">
+                  {dbUser?.name}
+                </span>
               </div>
 
-              <span className="hidden md:block">
-               {dbUser?.name}
-              </span>
+              <ul
+                tabIndex={0}
+                className="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-56 z-50"
+              >
+                <li>
+                  <button className="text-red-500" onClick={handleLogOut}>
+                    Logout
+                  </button>
+                </li>
+              </ul>
+
             </div>
+          ) : (
+            <div className="flex gap-2">
 
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-64 p-2 shadow"
-            >
-              <li>
-                <Link to="/create-assignment">
-                  Create Assignment
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/my-attempts">
-                  My Attempted Assignments
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/pending">
-                  Pending Assignments
-                </Link>
-              </li>
-
-              <div className="divider my-1"></div>
-
-              <li>
-                <button onClick={handleLogOut} className="text-red-500">
-                  Logout
-                </button>
-              </li>
-            </ul>
-          </div>
-              </>
-            ) : (
-              <>
               <Link
-          to="/login"
-          className="btn btn-outline"
-        >
-          Login
-        </Link>
+                to="/login"
+                className="btn btn-outline btn-sm md:btn-md"
+              >
+                Login
+              </Link>
 
-        <Link
-          to="/register"
-          className="btn bg-blue-600 text-white"
-        >
-          Register
-        </Link>
-              </>
-            )
-          }
-         
-          
+              <Link
+                to="/register"
+                className="btn btn-primary btn-sm md:btn-md"
+              >
+                Register
+              </Link>
 
-          {/* Mobile Menu */}
-          <div className="dropdown lg:hidden">
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost"
-            >
-              ☰
             </div>
-
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content right-0 mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
-            >
-              {links}
-            </ul>
-          </div>
+          )}
 
         </div>
+
       </div>
     </div>
   );

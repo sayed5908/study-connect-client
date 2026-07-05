@@ -28,7 +28,7 @@ const Register = () => {
                 photo: user.photoURL,
             }
 
-            axios.post('http://localhost:3000/users', userInfo)
+            axios.post('https://api-study-connect.onrender.com/users', userInfo)
             .then(res => res.data)
             .catch(error)
         })
@@ -87,7 +87,7 @@ const Register = () => {
                 navigate(`${location.state ? location.state : '/'}`)
 
                 //send data to database
-                axios.post('http://localhost:3000/users', userInfo )
+                axios.post('https://api-study-connect.onrender.com/users', userInfo )
                 .then(res => res.data)
                 .catch(error)
 

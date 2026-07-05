@@ -34,7 +34,7 @@ const UpdateAssignment = () => {
     }
 
 
-    axios.put(`http://localhost:3000/assignment/${_id}`, updatedAssignment)
+    axios.put(`https://api-study-connect.onrender.com/assignment/${_id}`, updatedAssignment)
     .then(res =>{
         if (res.data.modifiedCount > 0) {
           Swal.fire({

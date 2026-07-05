@@ -33,7 +33,7 @@ const Login = () => {
 
         //send to db
 
-        await axios.post('http://localhost:3000/users', userInfo)
+        await axios.post('https://api-study-connect.onrender.com/users', userInfo)
           .then(res => res.data)
           .catch(error)
         navigate(`${location.state ? location.state : '/'}`);

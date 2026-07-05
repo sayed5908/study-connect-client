@@ -5,11 +5,13 @@ import "react-datepicker/dist/react-datepicker.css";
 import { AuthContext } from "../../Provider/AuthContext";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
 
 const CreateAssignment = () => {
   const [dueDate, setDueDate] = useState(new Date());
 
-  const {user} = use(AuthContext);
+  const { user } = use(AuthContext);
+  const navigate = useNavigate();
 
   const handleCreateAssignment = (e) => {
     e.preventDefault();
@@ -29,19 +31,21 @@ const CreateAssignment = () => {
     };
 
     // Send to Database
-    axios.post("http://localhost:3000/assignment", assignment)
-    .then(result => {
-      if(result.data.insertedId){
-        Swal.fire({
-  position: "center",
-  icon: "success",
-  title: "Your assignment has been created successfully",
-  showConfirmButton: false,
-  timer: 1500
-});
-      }
-    })
-    .catch(error)
+    axios.post("https://api-study-connect.onrender.com/assignment", assignment)
+      .then(result => {
+        if (result.data.insertedId) {
+          Swal.fire({
+            position: "center",
+            icon: "success",
+            title: "Your assignment has been created successfully",
+            showConfirmButton: false,
+            timer: 1500
+
+          });
+          navigate("/assignments");
+        }
+      })
+      .catch(error)
 
     form.reset();
     setDueDate(new Date());

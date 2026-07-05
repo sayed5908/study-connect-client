@@ -25,7 +25,7 @@ const AssignmentCard = ({ assignment }) => {
     confirmButtonText: "Yes, delete it!",
   }).then(result => {
     if(result.isConfirmed) {
-      axios.delete(`http://localhost:3000/assignment/${_id}`)
+      axios.delete(`https://api-study-connect.onrender.com/assignment/${_id}`)
       .then(res =>{
         if(res.data.deletedCount){
           Swal.fire({

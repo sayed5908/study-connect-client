@@ -41,7 +41,7 @@ const PendingRow = ({ submission, index }) => {
 
     //save it to db
     axios.patch(
-      `http://localhost:3000/submittedAssignments/${_id}`,
+      `https://api-study-connect.onrender.com/submittedAssignments/${_id}`,
       updatedData
     )
       .then((res) => {

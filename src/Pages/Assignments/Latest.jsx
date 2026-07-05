@@ -6,7 +6,7 @@ const Latest = () => {
   const [assignments, setAssignments] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/assignments")
+    fetch("https://api-study-connect.onrender.com/assignments")
       .then((res) => res.json())
       .then((data) => setAssignments(data));
   }, []);

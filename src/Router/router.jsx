@@ -38,30 +38,30 @@ const router = createBrowserRouter([
       {
         path: '/assignments',
         Component: Assignments,
-        loader: () => fetch('http://localhost:3000/assignments')
+        loader: () => fetch('https://api-study-connect.onrender.com/assignments')
       },
       {
         path: '/assignment/:id',
         Component: AssignmentDetails,
-        loader: ({ params }) => fetch(`http://localhost:3000/assignments/${params.id}`)
+        loader: ({ params }) => fetch(`https://api-study-connect.onrender.com/assignments/${params.id}`)
       },
       {
         path: '/pendingAssignment',
         element: <PrivateRoutes><Pending></Pending></PrivateRoutes>,
-        loader: () => fetch('http://localhost:3000/submittedAssignments')
+        loader: () => fetch('https://api-study-connect.onrender.com/submittedAssignments')
       },
       {
         path: '/myAttempts/:email',
         element: <PrivateRoutes><MyAttempt></MyAttempt></PrivateRoutes>,
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/myAttempts/${params.email}`, {
+          fetch(`https://api-study-connect.onrender.com/myAttempts/${params.email}`, {
             credentials: "include",
           })
       },
       {
         path: '/updateAssignment/:id',
         element: <PrivateRoutes><UpdateAssignment></UpdateAssignment></PrivateRoutes>,
-        loader: ({ params }) => fetch(`http://localhost:3000/assignments/${params.id}`)
+        loader: ({ params }) => fetch(`https://api-study-connect.onrender.com/assignments/${params.id}`)
       },
     ]
   },

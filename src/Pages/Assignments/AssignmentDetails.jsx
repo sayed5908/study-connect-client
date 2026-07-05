@@ -21,7 +21,7 @@ const AssignmentDetails = () => {
 
     if (!user?.email) return;
 
-    axios.get("http://localhost:3000/submittedAssignments/check", {
+    axios.get("https://api-study-connect.onrender.com/submittedAssignments/check", {
       params: {
         assignmentId: assignment._id,
         email: user?.email
@@ -65,7 +65,7 @@ const AssignmentDetails = () => {
   submittedAt: new Date().toISOString(),
 };
 
-axios.post("http://localhost:3000/submittedAssignments",submission)
+axios.post("https://api-study-connect.onrender.com/submittedAssignments",submission)
 .then(res => {
   if(res.data.insertedId){
         document.getElementById("take_assignment").close();
